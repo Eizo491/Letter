@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrap">
+        <!-- The Letter (Placed first so it sits behind the envelope front) -->
+        <div class="letter">
+    <h3>To My Favorite Person</h3>
+    <p>I was thinking about us today and wanted to send a little something your way.</p>
+    <p>You make every day brighter!</p>
+    
+    <!-- This is the secret name trigger -->
+    <p>With love, <a href="special.html" class="secret-name">Jemema</a></p>
+
+    <div class="ps-container">
+        <span class="hidden-trigger" onclick="showHeart(event)">♡</span>
+    </div>
+</div>
+
+        <!-- The Envelope Parts -->
+        <div class="envelope-base"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="heart-sticker"></div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Photo Heart -->
+    <div id="photo-heart" style="background-image: url('https://via.placeholder.com/400x400?text=Our+Photo');"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

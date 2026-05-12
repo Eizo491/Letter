@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: radial-gradient(circle at center, #fee1e8 0%, #f8bbd0 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Expanded container for larger hearts */
+        .heart-collage {
+            position: relative;
+            width: 550px; 
+            height: 500px;
+            animation: floatingBeat 2.5s infinite ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mini-heart {
+            position: absolute;
+            width: 130px; /* Increased size */
+            height: 130px; /* Increased size */
+            background-size: cover;
+            background-position: center;
+            /* Widened path to show more of your faces */
+            clip-path: path('M65 115 C65 115 5 95 5 45 A32 32 0 0 1 65 45 A32 32 0 0 1 125 45 C125 95 65 115 65 115 Z');
+            border: 2px solid white;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .mini-heart:hover {
+            transform: scale(1.1);
+            z-index: 50;
+        }
+
+        /* Adjusted positions for the 130px hearts */
+        /* Row 1: Top Arches */
+        .img-1 { top: 10px; left: 80px; }
+        .img-2 { top: -30px; left: 210px; } 
+        .img-3 { top: 10px; right: 80px; }
+
+        /* Row 2: Middle Sides */
+        .img-4 { top: 115px; left: 0px; }
+        .img-5 { top: 125px; left: 210px; } 
+        .img-6 { top: 115px; right: 0px; }
+
+        /* Row 3: Tapering Down */
+        .img-7 { top: 230px; left: 70px; }
+        .img-8 { top: 230px; right: 70px; }
+
+        /* Row 4: The Bottom Point */
+        .img-9 { top: 330px; left: 145px; }
+        .img-10 { top: 330px; right: 145px; }
+
+        .back-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: white;
+            color: #e91e63;
+            text-decoration: none;
+            border-radius: 25px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #fff0f3;
+        }
+
+        @keyframes floatingBeat {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.03) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-collage">
+        <div class="mini-heart img-1" style="background-image: url('img/photo1.jpg');"></div>
+        <div class="mini-heart img-2" style="background-image: url('img/photo2.jpg');"></div>
+        <div class="mini-heart img-3" style="background-image: url('img/photo3.jpg');"></div>
+        <div class="mini-heart img-4" style="background-image: url('img/photo4.jpg');"></div>
+        <div class="mini-heart img-5" style="background-image: url('img/photo5.jpg');"></div>
+        <div class="mini-heart img-6" style="background-image: url('img/photo6.jpg');"></div>
+        <div class="mini-heart img-7" style="background-image: url('img/photo7.jpg');"></div>
+        <div class="mini-heart img-8" style="background-image: url('img/photo8.jpg');"></div>
+        <div class="mini-heart img-9" style="background-image: url('img/photo9.jpg');"></div>
+        <div class="mini-heart img-10" style="background-image: url('img/photo10.jpg');"></div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Back to Letter</a>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.position = 'absolute';
+            heart.style.color = 'rgba(233, 30, 99, 0.15)';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `floatBackground ${Math.random() * 5 + 10}s infinite linear`;
+            heart.style.top = '100vh';
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
