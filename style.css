@@ -132,7 +132,6 @@ body {
     color: var(--text-color);
 }
 
-/* NEW: Secret Name Styles */
 .secret-name {
     color: inherit;
     text-decoration: none;
@@ -220,4 +219,42 @@ body {
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(10px);
     z-index: 90;
+}
+
+/* --- MOBILE RESPONSIVE UPDATES --- */
+@media (max-width: 480px) {
+    .envelope-wrapper {
+        width: 220px; /* Smaller envelope */
+        height: 160px;
+    }
+
+    .envelope-front {
+        border-top: 80px solid transparent;
+        border-bottom: 80px solid var(--orange);
+        border-left: 110px solid var(--orange);
+        border-right: 110px solid var(--orange);
+    }
+
+    .envelope-flap {
+        border-top: 90px solid var(--dark-orange);
+        border-left: 110px solid transparent;
+        border-right: 110px solid transparent;
+    }
+
+    .envelope-wrapper.open .letter {
+        width: 300px; /* Prevents overflow off-screen */
+        height: 350px;
+        padding: 15px;
+        transform: translate(-50%, -100px); /* Move it up further on mobile */
+    }
+
+    .letter h3 { font-size: 1.2rem; }
+    .letter p { font-size: 12px; }
+
+    #photo-heart {
+        width: 300px; /* Smaller heart for mobile screens */
+        height: 300px;
+        /* Adjusted path for smaller dimensions if needed, 
+           but clip-path usually scales with width/height */
+    }
 }
